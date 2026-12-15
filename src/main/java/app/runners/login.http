@@ -4,8 +4,8 @@ POST http://localhost:7070/api/users
 Content-Type: application/json
 
 {
-  "username": "newUser",
-  "password": "Test1234!"
+  "username": "nicolai",
+  "password": "nicolai"
 }
 
 
@@ -15,15 +15,15 @@ POST http://localhost:7070/api/auth/login
 Content-Type: application/json
 
 {
-  "username": "newUser",
-  "password": "Test1234!"
+  "username": "nicolai",
+  "password": "nicolai"
 }
 
 
 ### Get users with user A's JWT
 
 GET http://localhost:7070/api/users
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzkzMjcyNjUzLCJleHAiOjE3OTMyNzYyNTN9.b7RbXPDZsEIEAIEUVukDgdo2_zliFYv4u9VSw5-h82E
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzkzNzk4NDkyLCJleHAiOjE3OTM4MDIwOTJ9.L2IdJSaO-fga0cTUQm1z2-ZtwrFECYrqX3AsQG7l6_k
 Accept: application/json
 
 

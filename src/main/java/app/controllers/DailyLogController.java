@@ -1,5 +1,6 @@
 package app.controllers;
 
+import app.DTOs.AddFoodToDailyLogRequest;
 import app.config.HibernateConfig;
 import app.DAOs.DailyLogDAO;
 import app.DTOs.DailyLogDTO;
@@ -11,8 +12,10 @@ import app.exceptions.DatabaseException;
 import app.persistence.DailyLogMapper;
 import io.javalin.http.Context;
 import jakarta.persistence.EntityManagerFactory;
+import app.services.DailyLogService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 
 
 import java.util.List;
@@ -21,13 +24,16 @@ import java.util.List;
 import java.util.Map;
 
 public class DailyLogController {
+
     private static final Logger logger = LoggerFactory.getLogger(DailyLogController.class);
 
     private final DailyLogDAO dao;
+    private final DailyLogService dailyLogService;
 
     public DailyLogController() {
         EntityManagerFactory emf = HibernateConfig.getEntityManagerFactory();
         this.dao = new DailyLogDAO(emf);
+        this.dailyLogService = new DailyLogService();
     }
 
     public void read(Context ctx) {
@@ -154,5 +160,32 @@ public class DailyLogController {
         return dailyLog != null
                 && dailyLog.getUser() != null
                 && dailyLog.getUser().getId().equals(userId);
+    }
+    public void addFood(Context ctx) {
+        Integer userId = ctx.attribute("userId");
+
+        AddFoodToDailyLogRequest request = ctx.bodyAsClass(AddFoodToDailyLogRequest.class);
+
+        if (request.getMealName() == null || request.getMealName().isBlank()
+                || request.getFoodId() == null
+                || request.getGram() <= 0) {
+            throw new ApiException(400, "Invalid food information");
+        }
+
+        try {
+            dailyLogService.addFood(
+                    userId,
+                    request.getMealName(),
+                    request.getFoodId(),
+                    request.getGram()
+            );
+
+            ctx.status(201).json(Map.of(
+                    "message", "Food successfully added to DailyLog"
+            ));
+
+        } catch (DatabaseException e) {
+            throw new ApiException(500, e.getMessage());
+        }
     }
 }

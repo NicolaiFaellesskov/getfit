@@ -16,6 +16,7 @@ public class DailyLogRoute {
             get("/", dailyLogController::readAll);
             get("/{id}", dailyLogController::read);
             post("/", dailyLogController::create);
+            post("/food", dailyLogController::addFood);
             put("/{id}", dailyLogController::update);
             delete("/{id}", dailyLogController::delete);
         };

@@ -1,11 +1,11 @@
 
 ### Create daily log
 POST http://localhost:7070/api/dailylogs
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzkzMjc0NjAxLCJleHAiOjE3OTMyNzgyMDF9.m6HwAnd3p3-Ngq3wp-akSepkV6cwETpW5S7dtspVj5U
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzk2ODE1NDQxLCJleHAiOjE3OTY4MTkwNDF9.wyIEGpDbeedGiFzGWjvmclUpLKaIXf5hCfxP3nK_css
 Content-Type: application/json
 
 {
-  "createdAt": "2026-10-29"
+  "createdAt": "2027-11-29"
 }
 
 ### Get all my daily logs
@@ -32,4 +32,13 @@ Content-Type: application/json
 DELETE http://localhost:7070/api/dailylogs/1
 Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzkzMjcyNjUzLCJleHAiOjE3OTMyNzYyNTN9.b7RbXPDZsEIEAIEUVukDgdo2_zliFYv4u9VSw5-h82E
 
+### AddFoodToMealAndDailylog
+POST http://localhost:7070/api/dailylogs/food
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIyIiwiaWF0IjoxNzk2OTg5NzAzLCJleHAiOjE3OTY5OTMzMDN9.dwnBzfgJDzdOw4EiSuevULqnIJolo2iHM_UIFe7FtuA
+Content-Type: application/json
 
+{
+    "mealName": "Breakfast",
+    "foodId": 5,
+    "gram": 300
+}

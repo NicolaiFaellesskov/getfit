@@ -1,21 +1,21 @@
 ### Create meal
 POST http://localhost:7070/api/meals
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzkzMjc0NjAxLCJleHAiOjE3OTMyNzgyMDF9.m6HwAnd3p3-Ngq3wp-akSepkV6cwETpW5S7dtspVj5U
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzk2ODE1NDQxLCJleHAiOjE3OTY4MTkwNDF9.wyIEGpDbeedGiFzGWjvmclUpLKaIXf5hCfxP3nK_css
 Content-Type: application/json
 
 {
-  "mealName": "Breakfast",
-  "dailyLogId": 1
+  "mealName": "Night",
+  "dailyLogId": 2
 }
 
 ### Get all my meals
 GET http://localhost:7070/api/meals
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzkzMjcyNjUzLCJleHAiOjE3OTMyNzYyNTN9.b7RbXPDZsEIEAIEUVukDgdo2_zliFYv4u9VSw5-h82E
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzkzNzI5NDQyLCJleHAiOjE3OTM3MzMwNDJ9.akcfuwpD17a5mGzF7tDDsiQxMkWNcwcYXGGDtHr2dXI
 Accept: application/json
 
 ### Get meal by mealId
 GET http://localhost:7070/api/meals/1
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzkzMjczMzc3LCJleHAiOjE3OTMyNzY5Nzd9.ptY7GavpiowBkVzeZGZEovweYeFwXTFIqJJsEvCUuHk
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzkzNzk4NDkyLCJleHAiOjE3OTM4MDIwOTJ9.L2IdJSaO-fga0cTUQm1z2-ZtwrFECYrqX3AsQG7l6_k
 Accept: application/json
 
 
@@ -35,27 +35,30 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzd
 
 
 ### Add food to meal by mealId
-POST http://localhost:7070/api/meals/1/food
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzkzMjc0NjAxLCJleHAiOjE3OTMyNzgyMDF9.m6HwAnd3p3-Ngq3wp-akSepkV6cwETpW5S7dtspVj5U
+POST http://localhost:7070/api/meals/2/food
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzk2ODE1NDQxLCJleHAiOjE3OTY4MTkwNDF9.wyIEGpDbeedGiFzGWjvmclUpLKaIXf5hCfxP3nK_css
 Content-Type: application/json
 
 {
-  "food": {
-    "code": "3017620422003",
-    "product_name": "Nutella",
-    "brands": "Ferrero",
+  "food":   {
+    "code": "5000225005816",
+    "product_name": "Chilli Con Carne",
+    "brands": "Schwartz",
+    "quantity": "41 g",
+    "image_front_small_url": "https://images.openfoodfacts.org/images/products/500/022/500/5816/front_en.42.200.jpg",
     "nutriments": {
-      "energy-kcal_100g": 539,
-      "proteins_100g": 6.3,
-      "fat_100g": 30.9,
-      "carbohydrates_100g": 57.5,
-      "sugars_100g": 56.3,
-      "fiber_100g": 0,
-      "salt_100g": 0.107,
-      "saturated-fat_100g": 10.6
+      "energy-kcal_100g": 257.0,
+      "proteins_100g": 7.6,
+      "fat_100g": 5.9,
+      "saturated-fat_100g": null,
+      "carbohydrates_100g": 56.1,
+      "sugars_100g": null,
+      "fiber_100g": 10.4,
+      "salt_100g": 10.8075,
+      "sodium_100g": 4.323
     }
   },
-  "amount": 6
+  "amount": 300
 }
 
 ### Delete food amount by foodAmountId
