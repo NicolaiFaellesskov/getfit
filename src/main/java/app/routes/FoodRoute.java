@@ -15,6 +15,7 @@ public class FoodRoute {
         return () -> {
             get("/", foodController::search);
             get("/food", foodController::search);
+            post("/", foodController::save);
         };
     }
 }

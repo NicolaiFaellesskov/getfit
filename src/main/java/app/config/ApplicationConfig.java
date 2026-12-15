@@ -38,7 +38,7 @@ public class ApplicationConfig {
     public ApplicationConfig cors() {
         configSteps.add(config -> {
             config.bundledPlugins.enableCors(cors -> {
-                cors.addRule(rule -> rule.anyHost());
+                cors.addRule(rule -> rule.allowHost("http://localhost:5173"));
             });
         });
 

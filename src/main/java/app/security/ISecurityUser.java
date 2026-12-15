@@ -5,7 +5,7 @@ import app.entities.Role;
 
 import java.util.Set;
 
-public interface ISecurityUser {
+public interface    ISecurityUser {
 
 
         Set<String> getRolesAsStrings();

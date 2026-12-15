@@ -1,10 +1,10 @@
 ### Search food
 
-GET https://api.getfitter.dk/api/food?search=Chicken
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzkzMjk3MzEwLCJleHAiOjE3OTMzMDA5MTB9.UfXyPKdelrVDHithU40B2Q6YE_y5lUwtCwqI0G4eGuQ
+GET https://api.getfitter.dk/api/food?search=nudler
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzkzNzk4NDkyLCJleHAiOjE3OTM4MDIwOTJ9.L2IdJSaO-fga0cTUQm1z2-ZtwrFECYrqX3AsQG7l6_k
 Accept: application/json
 
 ### Search food
-GET http://localhost:7070/api/food?search=Chicken
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzkzMjk3MzEwLCJleHAiOjE3OTMzMDA5MTB9.UfXyPKdelrVDHithU40B2Q6YE_y5lUwtCwqI0G4eGuQ
+GET http://localhost:7070/api/food?search=Chilli
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzk2ODE1NDQxLCJleHAiOjE3OTY4MTkwNDF9.wyIEGpDbeedGiFzGWjvmclUpLKaIXf5hCfxP3nK_css
 Accept: application/json
