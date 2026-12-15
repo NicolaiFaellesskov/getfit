@@ -1,3 +1,4 @@
+
 package app.entities;
 
 import jakarta.persistence.*;
@@ -19,11 +20,20 @@ public class UserDetails {
     private Integer id;
 
     private LocalDate birthDate;
-    private int startWeight;
-    private int weight;
-    private int height;
+
+    private Integer startWeight;
+
+    private Integer weight;
+
+    private Integer height;
+
     private String gender;
 
+    private Integer goalWeight;
+
+    private Integer dailyCalorieGoal;
+
+    private Integer dailyProteinGoal;
 
     @OneToOne
     @JoinColumn(name = "user_id", unique = true)

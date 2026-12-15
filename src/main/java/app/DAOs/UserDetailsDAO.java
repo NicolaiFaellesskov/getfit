@@ -1,10 +1,10 @@
+
 package app.DAOs;
 
+import app.entities.User;
 import app.entities.UserDetails;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
-
-import java.util.List;
 
 public class UserDetailsDAO {
 
@@ -14,66 +14,77 @@ public class UserDetailsDAO {
         this.emf = emf;
     }
 
-    public void save(UserDetails userDetails) {
-        EntityManager em = emf.createEntityManager();
-
-        try {
-            em.getTransaction().begin();
-            em.persist(userDetails);
-            em.getTransaction().commit();
-        } finally {
-            em.close();
-        }
-    }
-
-    public UserDetails findById(int id) {
-        EntityManager em = emf.createEntityManager();
-
-        try {
-            return em.find(UserDetails.class, id);
-        } finally {
-            em.close();
-        }
-    }
-
-    public List<UserDetails> findAll() {
+    public UserDetails findByUserId(int userId) {
         EntityManager em = emf.createEntityManager();
 
         try {
             return em.createQuery(
-                    "SELECT m FROM UserDetails m",
-                    UserDetails.class
-            ).getResultList();
+                            "SELECT ud FROM UserDetails ud " +
+                                    "WHERE ud.user.id = :userId",
+                            UserDetails.class
+                    )
+                    .setParameter("userId", userId)
+                    .getResultStream()
+                    .findFirst()
+                    .orElse(null);
+
         } finally {
             em.close();
         }
     }
 
-    public void update(UserDetails userDetails) {
-        EntityManager em = emf.createEntityManager();
-
-        try {
-            em.getTransaction().begin();
-            em.merge(userDetails);
-            em.getTransaction().commit();
-        } finally {
-            em.close();
-        }
-    }
-
-    public void delete(int id) {
+    public UserDetails saveOrUpdate(
+            int userId,
+            UserDetails details
+    ) {
         EntityManager em = emf.createEntityManager();
 
         try {
             em.getTransaction().begin();
 
-            UserDetails userDetails = em.find(UserDetails.class, id);
+            UserDetails existing = em.createQuery(
+                            "SELECT ud FROM UserDetails ud " +
+                                    "WHERE ud.user.id = :userId",
+                            UserDetails.class
+                    )
+                    .setParameter("userId", userId)
+                    .getResultStream()
+                    .findFirst()
+                    .orElse(null);
 
-            if (userDetails != null) {
-                em.remove(userDetails);
+            if (existing == null) {
+                User user = em.find(User.class, userId);
+
+                if (user == null) {
+                    throw new RuntimeException("User not found");
+                }
+
+                details.setUser(user);
+                em.persist(details);
+
+            } else {
+                existing.setBirthDate(details.getBirthDate());
+                existing.setStartWeight(details.getStartWeight());
+                existing.setWeight(details.getWeight());
+                existing.setHeight(details.getHeight());
+                existing.setGender(details.getGender());
+                existing.setGoalWeight(details.getGoalWeight());
+                existing.setDailyCalorieGoal(details.getDailyCalorieGoal());
+                existing.setDailyProteinGoal(details.getDailyProteinGoal());
+
+                details = existing;
             }
 
             em.getTransaction().commit();
+
+            return details;
+
+        } catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            throw e;
+
         } finally {
             em.close();
         }

@@ -1,0 +1,24 @@
+PUT http://localhost:7070/api/profile/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzk2OTg5ODU3LCJleHAiOjE3OTY5OTM0NTd9.HhuoQ-g4hYEz36AaPK3AGu27VNpfdviln2h2a1fEvUQ
+Content-Type: application/json
+
+{
+  "birthDate": "2004-05-15",
+  "startWeight": 85,
+  "weight": 82,
+  "height": 180,
+  "gender": "Male",
+  "goalWeight": 78,
+  "dailyCalorieGoal": 2500,
+  "dailyProteinGoal": 160
+}
+
+
+###
+
+GET http://localhost:7070/api/profile/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzk2OTg5ODU3LCJleHAiOjE3OTY5OTM0NTd9.HhuoQ-g4hYEz36AaPK3AGu27VNpfdviln2h2a1fEvUQ
+
+
+
+

@@ -12,6 +12,7 @@ public class Routes {
     private final MealRoute mealRoute = new MealRoute();
     private final FoodRoute foodRoute = new FoodRoute();
     private final AuthRoutes authRoutes = new AuthRoutes();
+    private final UserDetailsRoute userDetailsRoute = new UserDetailsRoute();
 
     public EndpointGroup getRoutes() {
 
@@ -28,6 +29,8 @@ public class Routes {
             path("/food", foodRoute.getRoutes());
 
             path("/auth", authRoutes.getRoutes());
+
+            path("/profile", userDetailsRoute.getRoutes());
         };
     }
 }
