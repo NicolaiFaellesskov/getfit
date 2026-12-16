@@ -17,4 +17,6 @@ public class MealDTO {
 
     @Builder.Default
     private Set<FoodAmountDTO> foodAmounts = new java.util.HashSet<>();
+
+    private double totalCalories;
 }

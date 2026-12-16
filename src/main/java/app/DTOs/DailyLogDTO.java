@@ -16,4 +16,5 @@ public class DailyLogDTO {
     private Integer id;
     private LocalDate createdAt;
     private Set<MealDTO> meals;
+    private double totalCalories;
 }

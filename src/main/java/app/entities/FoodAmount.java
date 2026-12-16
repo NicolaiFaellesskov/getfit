@@ -29,4 +29,8 @@ public class FoodAmount {
     @ManyToOne
     @ToString.Exclude
     private Food food;
+
+    public double getCalories() {
+        return (gram * food.getCalories()) / 100;
+    }
 }

@@ -1,7 +1,7 @@
 ### Search food
 
 GET https://api.getfitter.dk/api/food?search=nudler
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzkzNzk4NDkyLCJleHAiOjE3OTM4MDIwOTJ9.L2IdJSaO-fga0cTUQm1z2-ZtwrFECYrqX3AsQG7l6_k
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIyIiwiaWF0IjoxNzk3MzM0ODQzLCJleHAiOjE3OTczMzg0NDN9.cadUw5JCko734lxs0Zyhj-BgsBpCKSyJnoRY1YEd6cM
 Accept: application/json
 
 ### Search food

@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import io.javalin.Javalin;
 import io.javalin.apibuilder.EndpointGroup;
 import io.javalin.config.JavalinConfig;
+import io.javalin.http.Context;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -37,13 +38,16 @@ public class ApplicationConfig {
 
     public ApplicationConfig cors() {
         configSteps.add(config -> {
-            config.bundledPlugins.enableCors(cors -> {
-                cors.addRule(rule -> rule.allowHost("http://localhost:5173"));
-            });
+            config.bundledPlugins.enableCors(cors ->
+                    cors.addRule(rule -> {
+                        rule.anyHost();
+                    })
+            );
+            config.bundledPlugins.enableHttpAllowedMethodsOnRoutes();
         });
-
         return this;
     }
+
 
 
     public ApplicationConfig security() {

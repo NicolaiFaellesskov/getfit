@@ -15,6 +15,7 @@ public class FoodAmountMapper {
                 .foodId(entity.getFood() != null ? entity.getFood().getId() : null)
                 .foodName(entity.getFood() != null ? entity.getFood().getName() : null)
                 .amount(entity.getGram())
+                .calories(entity.getCalories())
                 .build();
     }
 }

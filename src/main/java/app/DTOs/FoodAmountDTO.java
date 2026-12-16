@@ -13,4 +13,5 @@ public class FoodAmountDTO {
     private Integer foodId;
     private String foodName;
     private int amount;
+    private double calories;
 }

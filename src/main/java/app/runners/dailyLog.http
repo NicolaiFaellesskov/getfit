@@ -10,7 +10,7 @@ Content-Type: application/json
 
 ### Get all my daily logs
 GET http://localhost:7070/api/dailylogs
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIxIiwiaWF0IjoxNzkzMjczMzc3LCJleHAiOjE3OTMyNzY5Nzd9.ptY7GavpiowBkVzeZGZEovweYeFwXTFIqJJsEvCUuHk
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjcGhidXNpbmVzcy5kYXQiLCJzdWIiOiIyIiwiaWF0IjoxNzk3MzM0ODQzLCJleHAiOjE3OTczMzg0NDN9.cadUw5JCko734lxs0Zyhj-BgsBpCKSyJnoRY1YEd6cM
 Accept: application/json
 
 ### Get daily log by id
