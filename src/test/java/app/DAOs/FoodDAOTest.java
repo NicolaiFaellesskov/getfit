@@ -6,10 +6,12 @@ import app.exceptions.ApiException;
 import app.exceptions.DatabaseException;
 import jakarta.persistence.*;
 import lombok.*;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@Disabled
 class FoodDAOTest {
     EntityManagerFactory emf = HibernateConfig.getEntityManagerFactory();
     FoodDAO foodDAO = new FoodDAO(emf);

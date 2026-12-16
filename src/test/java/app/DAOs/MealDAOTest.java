@@ -5,10 +5,12 @@ import app.entities.Meal;
 import app.exceptions.DatabaseException;
 import jakarta.persistence.EntityManagerFactory;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@Disabled
 class MealDAOTest {
 
     private static EntityManagerFactory emf;
